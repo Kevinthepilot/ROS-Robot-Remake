@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <!-- Materials -->
+    <material name="black">
+        <color rgba="0 0 0 1"/>
+    </material>
+    <material name="gray">
+        <color rgba="0.5 0.5 0.5 1"/>
+    </material>
+    <material name="red">
+        <color rgba="1 0 0 1"/>
+    </material>
+
+    <!-- Base link (empty for Nav2) -->
+    <link name="base_link"/>
+
+    <!-- Chassis -->
+    <link name="chassis_link">
+        <visual>
+            <geometry>
+                <box size="0.55 0.45 0.05"/>
+            </geometry>
+            <material name="gray"/>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="0.55 0.45 0.05"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="2.0"/>
+            <inertia
+                ixx="0.01"
+                ixy="0.0"
+                ixz="0.0"
+                iyy="0.02"
+                iyz="0.0"
+                izz="0.03"/>
+        </inertial>
+    </link>
+
+    <!-- Joint base_link -> chassis -->
+    <joint name="base_to_chassis" type="fixed">
+        <parent link="base_link"/>
+        <child link="chassis_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <!-- Wheel macro -->
+    <xacro:macro name="wheel" params="name x y z">
+        <link name="${name}">
+            <visual>
+                <geometry>
+                    <cylinder length="0.02" radius="0.05"/>
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+                <material name="black"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder length="0.02" radius="0.05"/>
+                </geometry>
+                <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+            </collision>
+            <inertial>
+                <mass value="0.2"/>
+                <inertia
+                    ixx="0.0005"
+                    ixy="0.0"
+                    ixz="0.0"
+                    iyy="0.0005"
+                    iyz="0.0"
+                    izz="0.0002"/>
+            </inertial>
+        </link>
+
+        <joint name="${name}_joint" type="continuous">
+            <parent link="chassis_link"/>
+            <child link="${name}"/>
+            <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/> 
+            <axis xyz="0 1 0"/>
+        </joint>
+    </xacro:macro>
+
+
+
+    <!-- Instantiate wheels -->
+    <xacro:wheel name="front_left_wheel"  x="0.1"  y="0.12" z="-0.025"/>
+    <xacro:wheel name="front_right_wheel" x="0.1"  y="-0.12" z="-0.025"/>
+    <xacro:wheel name="rear_left_wheel"   x="-0.1" y="0.12" z="-0.025"/>
+    <xacro:wheel name="rear_right_wheel"  x="-0.1" y="-0.12" z="-0.025"/>
+
+    <gazebo reference="front_right_wheel">
+        <mu1 value="0.001"/>
+        <mu2 value="0.001"/>
+    </gazebo>
+    <gazebo reference="front_left_wheel">
+        <mu1 value="0.001"/>
+        <mu2 value="0.001"/>
+    </gazebo>
+
+</robot>
