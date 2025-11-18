@@ -28,7 +28,7 @@ def generate_launch_description():
     )
     declare_use_gazebo = DeclareLaunchArgument(
         'use_gazebo',
-        default_value='False',
+        default_value='True',
         description='Whether to start gazebo'
     )
 
@@ -52,6 +52,11 @@ def generate_launch_description():
         ]),
         condition=IfCondition(use_gazebo),
     )
+
+    spawn_entity = Node(package='gazebo_ros', executable='spawn_entity.py',
+                    arguments=['-topic', 'robot_description',
+                                '-entity', 'robot'],
+                    output='screen')
     
         
   
@@ -63,6 +68,7 @@ def generate_launch_description():
 
     ld.add_action(start_robot_state_publisher_cmd)
     ld.add_action(start_gazebo)
+    ld.add_action(spawn_entity)
 
 
     return ld   
