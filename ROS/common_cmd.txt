@@ -1,3 +1,6 @@
 ros2 launch robot_viewer view_robot.launch.py use_gazebo:=true world:=/home/lehaidang/worlds/house.world
 ros2 run gazebo_ros spawn_entity.py -topic robot_description -entity robot
 ros2 launch slam_toolbox online_async_launch.py slam_params_file:=src/robot_viewer/config/mapper_params_online_async.yaml use_sim_time:=true 
+ros2 launch nav2_bringup navigation_launch.py use_sim_time:=true
+
+
